@@ -55,8 +55,8 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## Phase 8: git and publish
 - [x] `.gitignore`: environment files, keys and certificates, caches, build output, virtualenvs
-- [ ] Pre-commit review: forbidden-terms gate (now also scanning `docs/plan/` and `service-staging/`), `git ls-files` review, secret scan
-- [ ] `git init`, first commit, tag `v0.1.0`
+- [x] Pre-commit review: forbidden-terms gate (also scanning `docs/plan/` and `service-staging/`), file list review (96 files), secret scan, local `.env`/`.envrc` values checked against every committed file
+- [x] `git init`, first commit, tag `v0.1.0` (local only; not pushed)
 - [ ] **Ask the maintainer before** creating the GitHub repo and pushing
 - [ ] `[project.urls]`, absolute links in the README for PyPI, CI badge (needs the repo name)
 - [ ] Topics, labels, good-first-issues
