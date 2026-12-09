@@ -21,7 +21,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## Phase 3: package structure
 - [x] `pyproject.toml` (hatchling, Python >= 3.10, extras `sign`, `detect`, `dev`; no `service` extra because the service is its own repo)
-- [x] Move code to `src/pdfcompose/` (library only: no HTTP app, callbacks or tokens; the service drafts are parked in `service-staging/` for Phase 9)
+- [x] Move code to `src/pdfcompose/` (library only: no HTTP app, callbacks or tokens; service code lives in the separate service repo)
 - [x] Replace import-time env config with constructor arguments (`ComposeOptions`, `SigningConfig`, `ComposeManifest.validate_asset_urls`)
 - [x] Bundle fonts with licenses; load through `importlib.resources` (all four families are OFL 1.1, 7.8 MB, wheel 4 MB)
 - [x] `register_font()` (and `list_fonts()`, pulled forward from Phase 5)
@@ -40,7 +40,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] Documented table of elements, fields and fonts (`docs/elements-and-fonts.md`, generated from the code; a test fails if it drifts)
 
 ## Phase 6: tests and CI
-- [x] Port the existing tests (library tests ported; service tests parked in `service-staging/tests` for Phase 9)
+- [x] Port the existing tests (library tests ported; service tests were ported to the service repo)
 - [x] New tests: normalize (encrypted, corrupt, repair, JS, rotation), merge (pdf+image, page selection), rasterize, signing (signed vs unsigned), fonts, registry, position, composer builder (340 pass on PyMuPDF 1.24.10 and 2.2, Python 3.10 to 3.12)
 - [x] GitHub Actions `.github/workflows/ci.yml`: ruff, pytest matrix (3.10 to 3.12), build + `twine check` + wheel contents (`scripts/check_wheel.py`) + tests against the installed wheel, forbidden-terms gate (`FORBIDDEN_TERMS` repo variable; skips with a notice when unset)
 - [x] Examples run end to end in CI (`tests/test_readme_examples.py` executes every README example)
@@ -55,7 +55,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## Phase 8: git and publish
 - [x] `.gitignore`: environment files, keys and certificates, caches, build output, virtualenvs
-- [x] Pre-commit review: forbidden-terms gate (also scanning `docs/plan/` and `service-staging/`), file list review (96 files), secret scan, local `.env`/`.envrc` values checked against every committed file
+- [x] Pre-commit review: forbidden-terms gate (also scanning `docs/plan/`), file list review (96 files), secret scan, local `.env`/`.envrc` values checked against every committed file
 - [x] `git init`, first commit, tag `v0.1.0` (local only; not pushed)
 - [ ] **Ask the maintainer before** creating the GitHub repo and pushing
 - [ ] `[project.urls]`, absolute links in the README for PyPI, CI badge (needs the repo name)
@@ -64,8 +64,10 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [ ] Decide PyPI publishing; until then the README installs from a checkout
 
 ## Phase 9: microservice repo (see microservice-plan.md)
-- [ ] Scaffold repo, depend on library by git tag
-- [ ] Endpoints and HMAC auth
-- [ ] Dockerfile and compose
-- [ ] Client snippets (PHP, Node, Python, Go, curl)
-- [ ] Tests and CI
+- [x] Scaffold repo `pdfcompose-service` (src layout, depends on `pdfcompose[sign]>=0.1.0,<0.2`); the parked drafts were removed from this repo
+- [x] Endpoints (`/rasterize`, `/page-dimensions`, `/normalize`, `/merge`, `/compose`, `/detect`, `/health`) and HMAC auth, checked before body parsing
+- [x] Dockerfile (`runtime` and `ml` targets) and compose file; runtime image built and run (non-root, read-only filesystem, 561 MB); `ml` target not built
+- [x] Client snippets: curl, Python, Node, PHP verified against a live server; Go written but not run (no Go toolchain here)
+- [x] Tests (72) and CI (lint, pytest 3.10 to 3.12, docker build and start, forbidden-terms gate)
+- [ ] Set the `PDFCOMPOSE_SPEC` Actions variable (a git URL at the release tag) until the library is on a package index; set `FORBIDDEN_TERMS`; enable private vulnerability reporting
+- [ ] Add the repo name to links (README, Dockerfile example) once it is chosen

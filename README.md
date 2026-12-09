@@ -135,8 +135,8 @@ code). Arimo, Tinos, Cousine and Carlito ship inside the package under the SIL O
 
 ## Running it as a service
 
-If you want to call this over HTTP from another language, run it behind a small web service. That service is a
-separate project (see the project page for a link); this package is only the library.
+To call it over HTTP from another language, use `pdfcompose-service`, a separate project built on this library with
+HMAC-authenticated endpoints and a Docker image. This package is only the library.
 
 ## License
 

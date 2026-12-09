@@ -13,7 +13,7 @@ REQUIRED = [
     "pdfcompose/__init__.py",
     "pdfcompose/elements/registry.py",
 ]
-FORBIDDEN_PREFIXES = ("tests/", "docs/", "service-staging/", "scripts/", ".github/")
+FORBIDDEN_PREFIXES = ("tests/", "docs/", "scripts/", ".github/")
 
 
 def main(path: str) -> int:

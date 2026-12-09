@@ -28,9 +28,13 @@ Header `X-Internal-Token: {timestamp}.{nonce}.{signature}`, where
 
 ## Design notes
 
-- Body-size middleware, worker executors, sync-or-202 compose logic, token check (draft in `service-staging/app/main.py`).
-- Async result delivery with bounded retry (draft in `service-staging/app/callback.py`).
-- Host allowlists for asset and callback URLs, as settings (env at app startup, passed to the library).
+- Body-size middleware that also counts chunked bytes, worker executors, sync-or-202 compose logic, token check.
+- Async result delivery with bounded retry.
+- Host allowlists for asset and callback URLs as settings, read at app startup and passed to the library. Empty
+  means "nothing allowed" in the service (the library's empty means unrestricted); `ALLOW_UNRESTRICTED_URLS` opts out.
+- `create_app(Settings)` factory, no import-time environment reads; interactive docs off by default.
+
+Status: built in its own repository, `pdfcompose-service` (v0.1.0 tagged locally).
 
 ## Deployment
 
