@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdfcompose"
+version = "0.1.0"
+description = "Compose, merge and digitally sign PDFs: place text, tables, images and signatures on pages, with bundled fonts and optional PAdES signing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+keywords = ["pdf", "pdf-merge", "pdf-composition", "pades", "digital-signature", "esignature", "pymupdf"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "pymupdf>=1.24.10",
+    "pillow>=10.4",
+    "httpx>=0.27",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+sign = ["pyhanko>=0.36.2"]
+detect = [
+    "rfdetr>=1.8.3",
+    "huggingface-hub",
+    "opencv-python-headless",
+]
+dev = [
+    "pytest>=8",
+    "pyhanko>=0.36.2",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdfcompose"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/pdfcompose", "/tests", "/docs/guides", "/docs/README.md", "/docs/elements-and-fonts.md",
+    "/README.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

@@ -1,0 +1,33 @@
+pdfcompose
+Copyright (C) pdfcompose contributors
+Licensed under the GNU Affero General Public License, version 3 only (see LICENSE).
+
+Bundled fonts
+-------------
+The wheel includes the following fonts in src/pdfcompose/fonts/data/. They are separate works with their own
+license, the SIL Open Font License, Version 1.1. They are redistributed unmodified.
+
+  Arimo, Tinos, Cousine (Croscore fonts, as packaged with Noto)
+      Copyright 2010, 2012-2020 Google Inc.; 2015-2020 Google LLC.
+      License text and upstream notes: src/pdfcompose/fonts/data/LICENSE-croscore.txt
+
+  Carlito
+      Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic, with Reserved Font Name "Carlito".
+      License text: src/pdfcompose/fonts/data/LICENSE-carlito.txt
+
+Under the OFL the fonts may be used, embedded in documents and redistributed, including commercially, but may not
+be sold on their own, and a modified version may not use the Reserved Font Name.
+
+Main dependencies (not bundled; installed by pip under their own licenses)
+--------------------------------------------------------------------------
+  PyMuPDF   AGPL-3.0 (or a commercial license from Artifex). This is why pdfcompose is AGPL-3.0.
+  Pillow    HPND
+  httpx     BSD-3-Clause
+  pydantic  MIT
+  pyHanko   MIT           (optional extra: sign)
+  rfdetr    Apache-2.0    (optional extra: detect)
+
+Optional model weights
+----------------------
+The detect extra downloads the FFDetr checkpoint published by the CommonForms project on first use. It is not part of
+this package; see docs/guides/field-detection.md.

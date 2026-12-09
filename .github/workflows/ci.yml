@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check src tests
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      # Includes tests/test_readme_examples.py: every README example is executed.
+      - run: pytest -q
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - run: python scripts/check_wheel.py dist/*.whl
+      - name: Run the tests against the installed wheel, not the source tree
+        run: |
+          python -m venv /tmp/wheel-venv
+          /tmp/wheel-venv/bin/pip install "$(ls dist/*.whl)[dev]"
+          /tmp/wheel-venv/bin/pytest -q -o pythonpath=
+      - name: The base install imports without optional extras
+        run: |
+          python -m venv /tmp/base-venv
+          /tmp/base-venv/bin/pip install "$(ls dist/*.whl)"
+          /tmp/base-venv/bin/python -c "import pdfcompose; print(pdfcompose.__version__, pdfcompose.list_fonts())"
+
+  forbidden-terms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The term list is a repository variable so it never appears in the repository.
+      # Without it (forks, fresh repos) the script prints a notice and passes.
+      - run: scripts/check_forbidden_terms.sh
+        env:
+          FORBIDDEN_TERMS: ${{ vars.FORBIDDEN_TERMS }}

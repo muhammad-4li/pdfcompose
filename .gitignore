@@ -1,0 +1,17 @@
+.env
+__pycache__/
+.pytest_cache/
+.dev-signing-cert/
+.envrc
+.claude/
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+.venv/
+dist/
+build/
+*.egg-info/
+.forbidden-terms
+.ruff_cache/
