@@ -80,4 +80,5 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] README section and keywords for the DocuSign-alternative positioning
 - [x] License confirmed by the maintainer: AGPL-3.0
 - [x] README redesign, getting-started guide, files guide, help page and a runnable example
+- [x] Publish workflow (`.github/workflows/publish.yml`): a published GitHub release goes to PyPI through trusted publishing
 - [ ] Publish to PyPI, then replace the git install commands with `pip install pdfcompose`
