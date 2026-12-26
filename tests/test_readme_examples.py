@@ -5,13 +5,21 @@ report.pdf, locked.pdf (password "secret"), scan.jpg, signature.png, and the
 variable `locked_bytes`."""
 import os
 import re
+import subprocess
+import sys
 
 import pymupdf
 import pytest
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-DOCS = ["README.md", "docs/guides/composing.md", "docs/guides/signing.md"]
+DOCS = [
+    "README.md",
+    "docs/getting-started.md",
+    "docs/guides/files.md",
+    "docs/guides/composing.md",
+    "docs/guides/signing.md",
+]
 
 
 def _blocks(doc: str) -> list[str]:
@@ -60,3 +68,12 @@ def test_every_doc_example_runs(doc, sample_dir):
     namespace = {"locked_bytes": (sample_dir / "locked.pdf").read_bytes()}
     for index, code in enumerate(blocks):
         exec(compile(code, f"{doc} python block {index}", "exec"), namespace)  # noqa: S102
+
+
+def test_the_example_script_runs(tmp_path):
+    script = os.path.join(ROOT, "examples", "service_agreement.py")
+    if not os.path.exists(script):
+        pytest.skip("examples are not part of this checkout")
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
+    subprocess.run([sys.executable, script, str(tmp_path)], check=True, env=env)
+    assert b"/ByteRange" in (tmp_path / "agreement-signed.pdf").read_bytes()

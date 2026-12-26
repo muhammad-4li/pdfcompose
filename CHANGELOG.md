@@ -3,7 +3,7 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-26
 
 First public release.
 
@@ -20,6 +20,6 @@ First public release.
 - `Position` with points, pixels and percent units.
 - Bundled fonts: Arimo, Tinos, Cousine, Carlito (SIL OFL 1.1); `register_font` for your own.
 - Optional PAdES-B signing and certificate generation (`pdfcompose[sign]`).
-- Optional ML form-field detection (`pdfcompose[detect]`).
+- Experimental: optional ML form-field detection (`pdfcompose[detect]`).
 - Safety limits: asset-host allowlist (`allowed_asset_hosts`), `max_asset_bytes`, `hard_timeout_seconds`,
   rasterizer pixel cap.

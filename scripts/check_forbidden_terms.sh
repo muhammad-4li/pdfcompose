@@ -36,7 +36,7 @@ if hits="$(grep -rIniE -f "$patterns" "$root" \
     --exclude-dir=.git --exclude-dir=.venv --exclude-dir=venv --exclude-dir=__pycache__ \
     --exclude-dir=.pytest_cache --exclude-dir=.ruff_cache --exclude-dir=dist --exclude-dir=build \
     --exclude-dir='*.egg-info' --exclude-dir=.claude --exclude-dir=.dev-signing-cert \
-    --exclude=.forbidden-terms --exclude=.gitignore --exclude=.env --exclude=.envrc)"; then
+    --exclude=.forbidden-terms --exclude=needtodo.txt --exclude=.gitignore --exclude=.env --exclude=.envrc)"; then
   echo "Forbidden terms found:" >&2
   echo "$hits" >&2
   exit 1

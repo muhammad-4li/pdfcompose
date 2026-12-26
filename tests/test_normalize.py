@@ -262,3 +262,12 @@ def test_normalizing_twice_is_stable():
 
     assert _reload(twice).page_count == 1
     assert _reload(twice)[0].rotation == 0
+
+
+def test_blank_rotated_page_is_flattened():
+    doc = fitz.open()
+    doc.new_page(width=300, height=100).set_rotation(90)
+    result = PdfNormalizer().normalize(doc.tobytes())
+    page = fitz.open(stream=result.data, filetype="pdf")[0]
+    assert result.pages_unrotated == 1
+    assert (page.rotation, page.rect.width, page.rect.height) == (0, 100, 300)

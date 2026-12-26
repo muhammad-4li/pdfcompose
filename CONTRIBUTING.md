@@ -8,7 +8,7 @@ Thanks for helping. Bug reports, fixes, tests and documentation improvements are
 python -m venv .venv && . .venv/bin/activate
 pip install -e '.[dev]'
 pytest                      # the whole suite takes a few seconds
-ruff check src tests
+ruff check src tests examples
 ```
 
 Python 3.10 to 3.12 are supported, and CI runs all three. The suite also passes on PyMuPDF 1.24.10 and on the
@@ -19,11 +19,12 @@ current 2.x release; if you change PyMuPDF-facing code, try both.
 1. Open an issue first for anything larger than a small fix, so we can agree on the shape before you write it.
 2. Add or update tests. Bugs get a test that fails without the fix.
 3. Keep the code and docs plain: short functions, clear names, comments that say *why*.
-4. Run `pytest` and `ruff check src tests` before you open the pull request.
+4. Run `pytest` and `ruff check src tests examples` before you open the pull request.
 
 Things that have a test guarding them:
 
-- Every Python example in `README.md`, `docs/guides/composing.md` and `docs/guides/signing.md` is executed. If you
+- Every Python example in `README.md`, `docs/getting-started.md` and the files, composing and signing guides is
+  executed, and so is `examples/service_agreement.py`. If you
   change an API, update the docs in the same change. Mark an example that cannot run as <code>```python notest</code>.
 - `docs/elements-and-fonts.md` is generated from the element registry. After changing the registry, regenerate it:
 

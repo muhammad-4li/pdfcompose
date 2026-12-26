@@ -211,3 +211,10 @@ def test_can_build_twice_with_the_same_result_shape():
 def test_public_api_is_importable_from_the_package_root():
     for name in pdfcompose.__all__:
         assert hasattr(pdfcompose, name), name
+
+
+def test_elements_can_be_placed_on_a_blank_page():
+    blank = fitz.open()
+    blank.new_page(width=300, height=200)
+    data = PdfComposer().add_pdf(blank.tobytes()).text(1, "Hello", Position.pt(20, 20, 200, 30)).build()
+    assert "Hello" in fitz.open(stream=data, filetype="pdf")[0].get_text()

@@ -14,4 +14,5 @@ dist/
 build/
 *.egg-info/
 .forbidden-terms
+needtodo.txt
 .ruff_cache/

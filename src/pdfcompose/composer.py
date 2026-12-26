@@ -184,7 +184,8 @@ def _place_page_source(
                 f"source_page_no {source_page_no} out of range (1-{src_doc.page_count})"
             )
         src_page = src_doc[source_page_no - 1]
-        dest_page.show_pdf_page(dest_page.rect, src_doc, source_page_no - 1, rotate=angle)
+        if src_page.get_contents():  # older PyMuPDF raises on a blank source page
+            dest_page.show_pdf_page(dest_page.rect, src_doc, source_page_no - 1, rotate=angle)
         _copy_link_annotations(dest_page, src_page, angle)
     else:  # image-as-page
         try:

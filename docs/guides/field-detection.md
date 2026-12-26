@@ -1,10 +1,13 @@
-# Form-field detection (optional)
+# Form-field detection (optional, experimental)
+
+> **Experimental.** Automated tests do not cover this module yet, and its API and output format may change in any
+> release. It returns boxes and nearby label text, not ready-to-place elements. Check its results before using them.
 
 `pdfcompose.detect` finds where fields should go on a flat (non-fillable) page: text boxes, checkboxes and radio
 buttons, and signature areas. It runs a small object-detection model on a rendered image of the page.
 
 ```bash
-pip install 'pdfcompose[detect]'     # pulls in rfdetr and PyTorch: a large install
+pip install "pdfcompose[detect] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"     # pulls in rfdetr and PyTorch: a large install
 ```
 
 Nothing in `import pdfcompose` loads this code, so the core package stays light.

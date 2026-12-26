@@ -212,7 +212,8 @@ def _flatten_rotation(doc: pymupdf.Document) -> tuple[pymupdf.Document, int]:
             new_page = out.new_page(width=rect.width, height=rect.height)
             # show_pdf_page's rotate is counter-clockwise; /Rotate is clockwise.
             turn = (360 - rotation) % 360
-            new_page.show_pdf_page(new_page.rect, work, pno, rotate=turn)
+            if work[pno].get_contents():  # older PyMuPDF raises on a blank source page
+                new_page.show_pdf_page(new_page.rect, work, pno, rotate=turn)
             _copy_link_annotations(new_page, work[pno], turn)
             unrotated += 1
         out.set_metadata(doc.metadata or {})

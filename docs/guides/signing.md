@@ -1,7 +1,7 @@
 # Digital signatures
 
 `pdfcompose` can apply a PAdES-B digital signature (through [pyHanko](https://github.com/MatthiasValvekens/pyHanko))
-to a finished PDF. Install the extra: `pip install 'pdfcompose[sign]'`. Importing `pdfcompose` works without it;
+to a finished PDF. It needs the `[sign]` extra; see [install](../getting-started.md#1-install). Importing `pdfcompose` works without it;
 only signing and certificate generation need it.
 
 ## What a signature gives you, and what it does not

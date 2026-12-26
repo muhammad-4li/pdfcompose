@@ -4,7 +4,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 ## Phase 0: naming and setup
 - [x] Choose final package name: **`pdfcompose`** (PyPI free as of 2026-12-06; GitHub has unrelated 0-star repos with similar names)
-- [ ] Decide GitHub org/user and repo names (library and service); the repos are created by the maintainer, local work first
+- [x] Decide GitHub org/user and repo names (library and service); the repos are created by the maintainer, local work first
 - [x] `.gitignore` covers environment files, keys and certificates, caches and build output
 
 ## Phase 1: documentation
@@ -51,14 +51,14 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] `docs/` guides: composing, signing, security, field detection, index; every runnable Python block is executed by `tests/test_readme_examples.py`
 - [x] `LICENSE` (AGPL-3.0, verbatim from PyMuPDF's license file, 661 lines), `NOTICE` (font and dependency attributions), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`
 - [x] Issue forms (bug, feature), PR template; sdist and wheel carry LICENSE and NOTICE
-- [ ] Moved to Phase 8 (needs the repo name): `[project.urls]`, absolute links in the README for PyPI, CI badge
+- [x] Moved to Phase 8 (needs the repo name): `[project.urls]`, absolute links in the README for PyPI, CI badge
 
 ## Phase 8: git and publish
 - [x] `.gitignore`: environment files, keys and certificates, caches, build output, virtualenvs
 - [x] Pre-commit review: forbidden-terms gate (also scanning `docs/plan/`), file list review (96 files), secret scan, local `.env`/`.envrc` values checked against every committed file
-- [x] `git init`, first commit, tag `v0.1.0` (local only; not pushed)
-- [ ] **Ask the maintainer before** creating the GitHub repo and pushing
-- [ ] `[project.urls]`, absolute links in the README for PyPI, CI badge (needs the repo name)
+- [x] `git init`, first commit, tag `v0.1.0` 
+- [x] **Ask the maintainer before** creating the GitHub repo and pushing
+- [x] `[project.urls]`, absolute links in the README for PyPI, CI badge (needs the repo name)
 - [ ] Topics, labels, good-first-issues
 - [ ] Enable private vulnerability reporting (SECURITY.md relies on it); set the `FORBIDDEN_TERMS` Actions variable
 - [ ] Decide PyPI publishing; until then the README installs from a checkout
@@ -70,4 +70,14 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] Client snippets: curl, Python, Node, PHP verified against a live server; Go written but not run (no Go toolchain here)
 - [x] Tests (72) and CI (lint, pytest 3.10 to 3.12, docker build and start, forbidden-terms gate)
 - [ ] Set the `PDFCOMPOSE_SPEC` Actions variable (a git URL at the release tag) until the library is on a package index; set `FORBIDDEN_TERMS`; enable private vulnerability reporting
-- [ ] Add the repo name to links (README, Dockerfile example) once it is chosen
+- [x] Add the repo name to links (README, Dockerfile example) once it is chosen
+
+## Before the first push
+- [x] PyMuPDF 2.x dependencies checked, no version limit needed: `pymupdf_layout` 2.x is an empty placeholder and the layout code ships inside PyMuPDF (AGPL)
+- [x] Fixed: normalizing a blank rotated page, or composing onto a blank page, failed on PyMuPDF 1.24.10
+- [x] Field detection labeled experimental
+- [ ] Field detection: map detections to suggested elements with a `Position`, and add tests
+- [x] README section and keywords for the DocuSign-alternative positioning
+- [x] License confirmed by the maintainer: AGPL-3.0
+- [x] README redesign, getting-started guide, files guide, help page and a runnable example
+- [ ] Publish to PyPI, then replace the git install commands with `pip install pdfcompose`

@@ -9,7 +9,7 @@ description = "Compose, merge and digitally sign PDFs: place text, tables, image
 readme = "README.md"
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"
-keywords = ["pdf", "pdf-merge", "pdf-composition", "pades", "digital-signature", "esignature", "pymupdf"]
+keywords = ["pdf", "pdf-merge", "pdf-composition", "pades", "digital-signature", "esignature", "pymupdf", "docusign-alternative", "pdf-signing", "pdf-to-image", "unlock-pdf"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -26,6 +26,13 @@ dependencies = [
     "httpx>=0.27",
     "pydantic>=2.5",
 ]
+
+[project.urls]
+Homepage = "https://github.com/muhammad-4li/pdfcompose"
+Documentation = "https://github.com/muhammad-4li/pdfcompose/blob/main/docs/README.md"
+Changelog = "https://github.com/muhammad-4li/pdfcompose/blob/main/CHANGELOG.md"
+Issues = "https://github.com/muhammad-4li/pdfcompose/issues"
+Service = "https://github.com/muhammad-4li/pdfcompose-service"
 
 [project.optional-dependencies]
 sign = ["pyhanko>=0.36.2"]
@@ -45,7 +52,8 @@ packages = ["src/pdfcompose"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/src/pdfcompose", "/tests", "/docs/guides", "/docs/README.md", "/docs/elements-and-fonts.md",
+    "/src/pdfcompose", "/tests", "/examples", "/docs/guides", "/docs/README.md", "/docs/getting-started.md",
+    "/docs/help.md", "/docs/elements-and-fonts.md",
     "/README.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/pyproject.toml",
 ]
 
