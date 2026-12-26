@@ -29,7 +29,7 @@ from .rasterize import PageSize, PdfRasterizer, RenderedPage, page_sizes, raster
 from .schema import ComposeManifest, ElementIn, FileSource, PageIn, TableConfig
 from .signing import SigningConfig, SigningError, generate_self_signed_cert
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "ComposeError",

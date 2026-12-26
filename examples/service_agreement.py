@@ -1,6 +1,6 @@
 """Builds a small agreement from a blank page, signs it and renders page 1.
 
-    pip install "pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
+    pip install "pdfcompose[sign]"
     python examples/service_agreement.py [output folder]
 
 Writes agreement.pdf (unsigned), agreement-signed.pdf and agreement.png. The

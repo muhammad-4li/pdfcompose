@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pdfcompose"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compose, merge and digitally sign PDFs: place text, tables, images and signatures on pages, with bundled fonts and optional PAdES signing."
 readme = "README.md"
 requires-python = ">=3.10"

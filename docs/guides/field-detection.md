@@ -7,7 +7,7 @@
 buttons, and signature areas. It runs a small object-detection model on a rendered image of the page.
 
 ```bash
-pip install "pdfcompose[detect] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"     # pulls in rfdetr and PyTorch: a large install
+pip install "pdfcompose[detect]"     # pulls in rfdetr and PyTorch: a large install
 ```
 
 Nothing in `import pdfcompose` loads this code, so the core package stays light.

@@ -7,6 +7,7 @@
 A self-hosted alternative to the PDF and signing core of DocuSign-style products.
 
 [![CI](https://github.com/muhammad-4li/pdfcompose/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammad-4li/pdfcompose/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/pdfcompose)](https://pypi.org/project/pdfcompose/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://github.com/muhammad-4li/pdfcompose/blob/main/pyproject.toml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](https://github.com/muhammad-4li/pdfcompose/blob/main/LICENSE)
 
@@ -38,7 +39,7 @@ Fonts are included, nothing is read from environment variables, and no file leav
 ## Install
 
 ```bash
-pip install "pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
+pip install "pdfcompose[sign]"
 ```
 
 Python 3.10 or newer. Tested with PyMuPDF 1.24.10, 1.28.2 and 2.3.

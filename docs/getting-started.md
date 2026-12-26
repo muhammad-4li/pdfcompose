@@ -9,11 +9,11 @@ You need Python 3.10 or newer.
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install "pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
+pip install "pdfcompose[sign]"
 ```
 
-Leave out `[sign]` if you don't need digital signatures. To use it in a project, put the same quoted text on its own
-line in `requirements.txt`, without the quotes.
+Leave out `[sign]` if you don't need digital signatures. To use it in a project, add `pdfcompose[sign]` on its own
+line in `requirements.txt`.
 
 ## 2. Put text on a PDF
 

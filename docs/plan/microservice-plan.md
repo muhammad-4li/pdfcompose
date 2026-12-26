@@ -34,7 +34,7 @@ Header `X-Internal-Token: {timestamp}.{nonce}.{signature}`, where
   means "nothing allowed" in the service (the library's empty means unrestricted); `ALLOW_UNRESTRICTED_URLS` opts out.
 - `create_app(Settings)` factory, no import-time environment reads; interactive docs off by default.
 
-Status: built in its own repository, `pdfcompose-service` (v0.1.0 tagged locally).
+Status: built in its own repository, `pdfcompose-service` (v0.1.0 released on GitHub).
 
 ## Deployment
 
