@@ -82,4 +82,4 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] README redesign, getting-started guide, files guide, help page and a runnable example
 - [x] Publish workflow (`.github/workflows/publish.yml`): a published GitHub release goes to PyPI through trusted publishing
 - [x] Version 0.1.1 prepared for PyPI, with `pip install pdfcompose` in the docs
-- [ ] Publish the `v0.1.1` GitHub release (uploads to PyPI), then point `pdfcompose-service` at the PyPI package
+- [x] Published 0.1.1 on PyPI; `pdfcompose-service` 0.1.1 installs it from there
